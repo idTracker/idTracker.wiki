@@ -72,3 +72,6 @@ It is a one-dimensional structure, with the following fields:
                       indvalidos: [40x101x2 logical]
                umbral_errorindiv: NaN
 
+## mancha2something (mancha2pez, mancha2id, etc.)
+
+All these variables have dimensions number_of_frames x number_of_blobs_max x M, where number_of_blobs_max is the maximum number of blobs in any frame and M can be any number (most times M=1 or 2). So 
