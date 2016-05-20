@@ -5,16 +5,26 @@ This variable lives in the file datosegm.mat. It contains the basic information 
 It is a one-dimensional structure, with the following fields:
 
 **directorio** is the folder where idTracker will save all its stuff. By default, it is a subfolder called 'segm' in the same folder as the video.
+
 **directorio_videos** is the folder where the video files are.
+
 **raizarchivo_videos** is the name of the video files, minus the number at the end (if this number exists, when we have more than one video file).
+
 **extension** is the extension of the video files
+
 **MatlabVersion** is the version of Matlab where idTracker is running (or of the Matlab Compiler Runtime, if idTracker is compiled)
+
 **obj** is a cell with as many elements as video files. Each element contains an object created by VideoReader that points to the corresponding video file
+
 **framerate** is a vector with as many elements as video files. It contains the framerates
+
 **frame2archivovideo** 
-              archivovideo2frame: [1x38581 double]
-                   frame2archivo: [38580x2 double]
-                   archivo2frame: [78x496 double]
+
+**archivovideo2frame** [1x38581 double]
+
+**frame2archivo** This is a matrix with dimensions number_of_framesx2. For each frame of the video, the first element indicates the "segm" file that contains the information of that frame. The second element indicates what frame inside the "segm" file contains this information (each "segm" file contains the info of about 500 frames). So for example, if we want the information about frame 17000, we will want to load the "segm" file with number frame2archivo(17000,1). Within the variable that gets loaded, we want the element variable(frame2archivo(17000,2)).
+
+**archivo2frame** This is a matrix with dimensions number_of_segm_filesxnumber_of_frames_inside_each_segm_file. It does the opposite work than frame2archivo: the element 
                              tam: [960 1280]
                      raizarchivo: 'segm'
                        reutiliza: [1x1 struct]
