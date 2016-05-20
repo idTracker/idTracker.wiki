@@ -1,0 +1,64 @@
+## datosegm
+
+This variable lives in the file datosegm.mat. It contains the basic information about where each piece of information is stored, so that idTracker can locate the different files. 
+
+It is a one-dimensional structure, with the following fields:
+
+**directorio** is the folder where idTracker will save all its stuff. By default, it is a subfolder called 'segm' in the same folder as the video.
+**directorio_videos** is the folder where the video files are.
+**raizarchivo_videos** is the name of the video files, minus the number at the end (if this number exists, when we have more than one video file).
+**extension** is the extension of the video files
+**MatlabVersion** is the version of Matlab where idTracker is running (or of the Matlab Compiler Runtime, if idTracker is compiled)
+**obj** is a cell with as many elements as video files. Each element contains an object created by VideoReader that points to the corresponding video file
+**framerate** is a vector with as many elements as video files. It contains the framerates
+**frame2archivovideo** 
+              archivovideo2frame: [1x38581 double]
+                   frame2archivo: [38580x2 double]
+                   archivo2frame: [78x496 double]
+                             tam: [960 1280]
+                     raizarchivo: 'segm'
+                       reutiliza: [1x1 struct]
+                         n_peces: 1
+                          umbral: 0.8500
+                             roi: []
+                 cambiacontraste: 1
+    primerframe_intervalosbuenos: 1
+                        interval: [1 3000]
+                    nframes_refs: 3000
+                    ratio_bwdist: 2
+                     reduceresol: 4
+                  n_procesadores: Inf
+                  umbral_npixels: 10000
+                    limpiamierda: 1
+                    refsantiguas: 0
+               mascara_intensmed: []
+                         version: '20140805T102158'
+                  version_numero: '2.1'
+                        ordenata: 'Caprichito…'
+              guarda_menorescell: 0
+              max_framesportrozo: 1000
+                     max_manchas: [1x1 struct]
+                       encriptar: 0
+                        progreso: [1x1 struct]
+              estilopixelsmierda: 1
+                          trueno: 0
+                         mascara: [960x1280 logical]
+                           borde: [960x1280 logical]
+                       saltatodo: 0
+            solohastareferencias: 1
+                         tiempos: [1x1 struct]
+                    blancoynegro: 1
+               umbral_npixelsmax: 160000
+                     siemprerefs: 1
+             n_procesadores_real: 2
+                      videomedio: [960x1280 double]
+         videomedio_cuentaframes: [960x1280 double]
+                    pixelsmierda: [960x1280 logical]
+                  dist_max_mapas: []
+                       n_manchas: [38580x1 double]
+                    videosbuenos: 1
+                       tam_mapas: [40 101 2]
+                       mapamedio: [40x101x2 double]
+                      indvalidos: [40x101x2 logical]
+               umbral_errorindiv: NaN
+
