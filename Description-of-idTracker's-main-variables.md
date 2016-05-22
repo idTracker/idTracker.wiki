@@ -18,21 +18,29 @@ It is a one-dimensional structure, with the following fields:
 
 **framerate** is a vector with as many elements as video files. It contains the framerates
 
-**frame2archivovideo** 
+**frame2archivovideo** is the same as frame2archivo (see below), but for the video files instead of the "segm" files.
 
-**archivovideo2frame** [1x38581 double]
+**archivovideo2frame** is the same as archivo2frame (see below), but for the video files instead of the "segm" files.
 
 **frame2archivo** This is a matrix with dimensions number_of_framesx2. For each frame of the video, the first element indicates the "segm" file that contains the information of that frame. The second element indicates what frame inside the "segm" file contains this information (each "segm" file contains the info of about 500 frames). So for example, if we want the information about frame 17000, we will want to load the "segm" file with number frame2archivo(17000,1). Within the variable that gets loaded, we want the element variable(frame2archivo(17000,2)).
 
-**archivo2frame** This is a matrix with dimensions number_of_segm_filesxnumber_of_frames_inside_each_segm_file. It does the opposite work than frame2archivo: the element 
-                             tam: [960 1280]
-                     raizarchivo: 'segm'
-                       reutiliza: [1x1 struct]
-                         n_peces: 1
-                          umbral: 0.8500
-                             roi: []
-                 cambiacontraste: 1
-    primerframe_intervalosbuenos: 1
+**archivo2frame** This is a matrix with dimensions number_of_segm_filesxnumber_of_frames_inside_each_segm_file. It does the opposite work than frame2archivo: the element
+ 
+**tam** is the size of each frame, in pixels [height width]
+
+**raizarchivo** is mostly obsolete
+
+**reutiliza** is a structure that tells idTracker what steps must be repeated even if there is information from a previous run, and which ones can be reused. Reusing of old information works patchily.
+
+**n_peces** is the number of individuals in the video (provided by the user)
+
+**umbral** is the intensity threshold for the segmentation
+
+**roi** contains information about the region of interest. Partially obsolete
+
+**cambiacontraste** is a logical scalar. If true, contrast is inverted (to track light objects on dark background)
+
+**primerframe_intervalosbuenos** is the first frame that can be used to collect reference images (this is used when the 
                         interval: [1 3000]
                     nframes_refs: 3000
                     ratio_bwdist: 2
