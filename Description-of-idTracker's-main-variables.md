@@ -40,29 +40,51 @@ It is a one-dimensional structure, with the following fields:
 
 **cambiacontraste** is a logical scalar. If true, contrast is inverted (to track light objects on dark background)
 
-**primerframe_intervalosbuenos** is the first frame that can be used to collect reference images (this is used when the 
-                        interval: [1 3000]
-                    nframes_refs: 3000
-                    ratio_bwdist: 2
-                     reduceresol: 4
-                  n_procesadores: Inf
-                  umbral_npixels: 10000
-                    limpiamierda: 1
-                    refsantiguas: 0
-               mascara_intensmed: []
-                         version: '20140805T102158'
-                  version_numero: '2.1'
-                        ordenata: 'Caprichito…'
-              guarda_menorescell: 0
-              max_framesportrozo: 1000
-                     max_manchas: [1x1 struct]
-                       encriptar: 0
-                        progreso: [1x1 struct]
-              estilopixelsmierda: 1
-                          trueno: 0
-                         mascara: [960x1280 logical]
-                           borde: [960x1280 logical]
-                       saltatodo: 0
+**primerframe_intervalosbuenos** is the first frame that can be used to collect reference images (this is used when the video has something strange at the beginning).
+
+**interval** is a two-element vector indicating the interval of video that will be tracked [first_frame last_frame].
+
+**nframes_refs** indicates the maximum number of reference frames that idTracker will try to gather from the video.
+
+**ratio_bwdist** is related to the resegmentation step.
+
+**reduceresol** is the number in "Resolution reduction" box in the interface
+
+**n_procesadores** is the number of processors that idTracker will use
+
+**umbral_npixels** is the "minimum size" that the user specifies for the blobs.
+
+**limpiamierda** tells idTracker whether to use background removal. If 1, it will remove background. If 0, it will not.
+
+**refsantiguas** is mostly obsolete
+
+**mascara_intensmed**
+
+**version** is the version of idTracker (it is a date). Not necessarily accurate, because we often forget to update it in the code.
+
+**version_numero** is the version of idTracker in number format. Even less accurate than the one in date format.
+
+**ordenata** is the name on the computer where idTracker is running
+
+**guarda_menorescell** tells idTracker whether to save some intermediate information during identification. By default is 0, so idTracker will not save it.
+
+**max_framesportrozo** is the maximum number of frames that idTracker will try to identify in each fragment.
+
+**max_manchas** is a structure that contains the maximum number of blobs that idTracker allows in a single frame. If a frame contains too many blobs, they will be cut to the maximum (or the whole frame is discarded, I don't remember). It contains two fields, "relativo" and "absoluto". That's because the maximum number is defined both as the number of individuals + absoluto, and the number of individuals * relativo (the smallest of the two; or the largest, I don't remember; I don't even remember if this is exactly like this, but it cannot be much different).
+
+**encriptar** is obsolete
+
+**progreso** is a structure that keeps track of what steps of the tracking are already finished. This works erratically.
+
+**estilopixelsmierda** I think this controlled what type of background subtraction is used. It is obsolete (I think).
+
+**trueno** Mostly obsolete, this field tells idTracker if we are running part of the process in a remote cluster. But to use it, one needs additional functions that are not in the main release (and that are not easy to use).
+
+**mascara** is a matrix with the same size as the frames. It indicates the region of interest. Pixels where mascara=1 are inside the region of interest. Pixels where mascara=0 are outside.
+
+**borde** is a matrix with the same size as the frames. It indicates the pixels that are inside the region of interest, but at its edge.
+
+**saltatodo** tells idTracker to jump all processing. It is used when the user presses "save and exit"
             solohastareferencias: 1
                          tiempos: [1x1 struct]
                     blancoynegro: 1
