@@ -85,22 +85,38 @@ It is a one-dimensional structure, with the following fields:
 **borde** is a matrix with the same size as the frames. It indicates the pixels that are inside the region of interest, but at its edge.
 
 **saltatodo** tells idTracker to jump all processing. It is used when the user presses "save and exit"
-            solohastareferencias: 1
-                         tiempos: [1x1 struct]
-                    blancoynegro: 1
-               umbral_npixelsmax: 160000
-                     siemprerefs: 1
-             n_procesadores_real: 2
-                      videomedio: [960x1280 double]
-         videomedio_cuentaframes: [960x1280 double]
-                    pixelsmierda: [960x1280 logical]
-                  dist_max_mapas: []
-                       n_manchas: [38580x1 double]
-                    videosbuenos: 1
-                       tam_mapas: [40 101 2]
-                       mapamedio: [40x101x2 double]
-                      indvalidos: [40x101x2 logical]
-               umbral_errorindiv: NaN
+
+**solohastareferencias** tells idTracker to process only until the references are created (when value is 1; if 0, idTracker runs all the way)
+
+**tiempos** Saves the start and end date of each process within idTracker. Date is saved in Matlab's datenum format.
+
+**blancoynegro** If 1, it means the video is grayscale. If 0, it is color (I think).
+
+**umbral_npixelsmax** is the maximum number of pixel a blob can have. Bigger blobs are not considered.
+
+**siemprerefs**
+
+**n_procesadores_real**
+
+**videomedio** is the background, computed by averaging frames along the whole video.
+
+**videomedio_cuentaframes**
+
+**pixelsmierda** is a logical matrix with the same size as the frames. Pixels with value 1 are those with a background object that is confused with the individuals, and are removed from the blobs.
+
+**dist_max_mapas**
+
+**n_manchas** is a vector with as many elements as frames. It contains the number of blobs in each frame.
+
+**videosbuenos**
+
+**tam_mapas** is the size of the fingerprints
+
+**mapamedio**
+
+**indvalidos** is a logical matrix with the same size as the fingerprints. It indicates what elements of the fingerprints are used at least once in the whole video. Elements that are never used are excluded from the identification step, to save time.
+
+**umbral_errorindiv**
 
 ## mancha2something (mancha2pez, mancha2id, etc.)
 
